@@ -42,7 +42,7 @@ export default function DcFrzAirspacePage() {
         Send the address. SleepySquid checks whether it is in the FRZ, in the SFRA outside the FRZ, or in flyable suburb airspace. If authorization is required, the flight date waits until that authorization is approved.
       </PageText>
       <PageText>
-        Travel distance, including jobs within 25 miles of Burtonsville, MD, is separate from airspace. A short drive can still land inside the SFRA or the FRZ.
+        Travel distance, including jobs within 25 miles of Clinton, MD, is separate from airspace. A short drive can still land inside the SFRA or the FRZ.
       </PageText>
 
       <PageHeading>Official reference</PageHeading>

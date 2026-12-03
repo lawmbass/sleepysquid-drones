@@ -97,7 +97,7 @@ try {
     if (!packages.includes(name)) throw new Error(`pricing card missing ${name}; saw ${packages.join(", ")}`);
   }
   const pricingText = await page.$eval("#pricing", (node) => node.innerText);
-  for (const bit of ["$199", "from $500", "$900", "$249", "$350/visit", "$650/mo", "$1,200/mo", "2 visits/mo", "4 visits/mo", "Best for listings", "48-hour delivery", "Travel fees may apply", "Photos only", "not a licensed roof inspection", "within 25 miles of Burtonsville, MD"]) {
+  for (const bit of ["$199", "from $500", "$900", "$249", "$350/visit", "$650/mo", "$1,200/mo", "2 visits/mo", "4 visits/mo", "Best for listings", "48-hour delivery", "Travel fees may apply", "Photos only", "not a licensed roof inspection", "within 25 miles of Clinton, MD"]) {
     if (!pricingText.includes(bit)) throw new Error(`pricing text missing ${bit}`);
   }
 

@@ -1,10 +1,14 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://drones.sleepysquid.com/</loc></url>
-  <url><loc>https://drones.sleepysquid.com/services/real-estate-drone-photography</loc></url>
-  <url><loc>https://drones.sleepysquid.com/services/roof-property-condition</loc></url>
-  <url><loc>https://drones.sleepysquid.com/services/construction-progress</loc></url>
-  <url><loc>https://drones.sleepysquid.com/services/event-aerials</loc></url>
-  <url><loc>https://drones.sleepysquid.com/services/mapping-3d</loc></url>
-  <url><loc>https://drones.sleepysquid.com/dc-frz-airspace</loc></url>
+  <url><loc>https://drones.sleepysquid.com/</loc><lastmod>2026-12-03</lastmod></url>
+  <url><loc>https://drones.sleepysquid.com/services/real-estate-drone-photography</loc><lastmod>2026-12-03</lastmod></url>
+  <url><loc>https://drones.sleepysquid.com/services/roof-property-condition</loc><lastmod>2026-12-03</lastmod></url>
+  <url><loc>https://drones.sleepysquid.com/services/construction-progress</loc><lastmod>2026-12-03</lastmod></url>
+  <url><loc>https://drones.sleepysquid.com/services/event-aerials</loc><lastmod>2026-12-03</lastmod></url>
+  <url><loc>https://drones.sleepysquid.com/services/mapping-3d</loc><lastmod>2026-12-03</lastmod></url>
+  <url><loc>https://drones.sleepysquid.com/dc-frz-airspace</loc><lastmod>2026-12-03</lastmod></url>
+  <url><loc>https://drones.sleepysquid.com/faq</loc><lastmod>2026-12-03</lastmod></url>
+  <url><loc>https://drones.sleepysquid.com/areas/clinton-md</loc><lastmod>2026-12-03</lastmod></url>
+  <url><loc>https://drones.sleepysquid.com/areas/prince-georges-county-md</loc><lastmod>2026-12-03</lastmod></url>
+  <url><loc>https://drones.sleepysquid.com/areas/southern-maryland</loc><lastmod>2026-12-03</lastmod></url>
 </urlset>

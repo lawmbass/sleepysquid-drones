@@ -33,17 +33,15 @@ const ROOF_DETAILS = [
   "Roof planes, ridges/valleys, gutters, flashing, chimneys/vents, and four-side elevations",
   "Labeled N/S/E/W in a download folder",
   "48-hour delivery",
-  "Travel within 25 miles of Burtonsville, MD",
-  "Commercial use license",
-  "Certificate of Insurance ($1M liability) on request",
+  "Travel within 25 miles of Clinton, MD",
+  "Usage terms are confirmed in your quote.",
 ];
 
 const CONSTRUCTION_DETAILS = [
   "20–30 edited photos per visit from repeatable GPS points and altitudes",
   "1 overhead overview",
   "Dated folder within 48 hours",
-  "Commercial use license",
-  "Certificate of Insurance ($1M liability) on request",
+  "Usage terms are confirmed in your quote.",
 ];
 
 export const BOOKING_PACKAGES = [

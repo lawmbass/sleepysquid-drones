@@ -45,8 +45,15 @@ export default function Home({ referralDiscount = null, initialService = '', ini
     <>
       <Head>
         <title>SleepySquid Drones | Drone Photography &amp; Aerial Video in Washington, DC, MD &amp; VA</title>
-        <meta name="description" content="Drone photography and aerial video in Washington, DC, Maryland, and Virginia. Flyable Maryland and Virginia suburbs, plus authorized DC operations. FAA Part 107 Certified & Insured, with $1M liability coverage." />
+        <meta name="description" content="Drone photography and aerial video in Washington, DC, Maryland, and Virginia. FAA Part 107 Certified & Insured, insured (liability). Based in Clinton, MD." />
         <link rel="canonical" href="https://drones.sleepysquid.com/" />
+        <meta property="og:type" content="website" />
+        <meta property="og:site_name" content="SleepySquid Drones" />
+        <meta property="og:title" content="SleepySquid Drones | Drone Photography & Aerial Video in Washington, DC, MD & VA" />
+        <meta property="og:description" content="Drone photography and aerial video in Washington, DC, Maryland, and Virginia. FAA Part 107 Certified & Insured, insured (liability). Based in Clinton, MD." />
+        <meta property="og:url" content="https://drones.sleepysquid.com/" />
+        <meta property="og:image" content="https://drones.sleepysquid.com/og-image.png" />
+        <meta name="twitter:card" content="summary_large_image" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
       </Head>
       {renderSchemaTags()}

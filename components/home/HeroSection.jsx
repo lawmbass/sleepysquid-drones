@@ -31,7 +31,7 @@ const HeroSection = () => {
               Flyable Maryland &amp; Virginia suburbs, plus authorized operations in Washington, DC.
               <span className="mt-3 block text-sm font-semibold text-blue-700 dark:text-sky-300">
                 FAA Part 107 Certified &amp; Insured
-                <span className="mt-1 block font-medium text-slate-600 dark:text-slate-300">$1M liability coverage</span>
+                <span className="mt-1 block font-medium text-slate-600 dark:text-slate-300">The business is insured (liability).</span>
               </span>
             </motion.p>
             <motion.div {...fade(0.4)} className="flex flex-col sm:flex-row gap-4">

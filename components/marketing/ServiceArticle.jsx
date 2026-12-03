@@ -5,13 +5,22 @@ import Layout from '@/components/layout/Layout';
 import { blurProps } from '@/components/home/marketingImageBlur';
 import { SERVICE_NAV, SITE_ORIGIN } from '@/libs/publicPages.mjs';
 
-export default function ServiceArticle({ title, description, path, children }) {
+export default function ServiceArticle({ title, description, path, schema = null, children }) {
+  const pageUrl = `${SITE_ORIGIN}${path}`;
   return (
     <>
       <Head>
         <title>{title}</title>
         <meta name="description" content={description} />
-        <link rel="canonical" href={`${SITE_ORIGIN}${path}`} />
+        <link rel="canonical" href={pageUrl} />
+        <meta property="og:type" content="website" />
+        <meta property="og:site_name" content="SleepySquid Drones" />
+        <meta property="og:title" content={title} />
+        <meta property="og:description" content={description} />
+        <meta property="og:url" content={pageUrl} />
+        <meta property="og:image" content={`${SITE_ORIGIN}/og-image.png`} />
+        <meta name="twitter:card" content="summary_large_image" />
+        {schema}
       </Head>
       <Layout>
         <article className="bg-white dark:bg-gray-900">
@@ -63,6 +72,24 @@ export function PageText({ children }) {
 
 export function PageHeading({ children }) {
   return <h2 className="mb-3 mt-10 text-2xl font-semibold text-gray-900 dark:text-white">{children}</h2>;
+}
+
+export function FaqAnswers({ items }) {
+  return items.map((item) => (
+    <section key={item.q}>
+      <h3 className="mb-2 mt-6 text-xl font-semibold text-gray-900 dark:text-white">{item.q}</h3>
+      <PageText>{item.a}</PageText>
+    </section>
+  ));
+}
+
+export function FaqPageList({ items }) {
+  return items.map((item) => (
+    <section key={item.q}>
+      <h2 className="mb-3 mt-10 text-2xl font-semibold text-gray-900 dark:text-white">{item.q}</h2>
+      <p className="mb-4 leading-relaxed text-gray-700 dark:text-gray-300">{item.a}</p>
+    </section>
+  ));
 }
 
 export function ScopeList({ items }) {

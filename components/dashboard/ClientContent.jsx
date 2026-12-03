@@ -459,7 +459,7 @@ export default function ClientContent({ user, onUpdate }) {
           <div className="flex justify-between items-center mb-4">
             <div>
               <h3 className="text-lg font-medium text-gray-900">Create New Service Request</h3>
-              <p className="text-sm text-gray-600">FAA Part 107 Certified &amp; Insured. $1M liability coverage.</p>
+              <p className="text-sm text-gray-600">FAA Part 107 Certified &amp; Insured. The business is insured (liability).</p>
             </div>
             <button
               onClick={handleCloseCreateModal}
