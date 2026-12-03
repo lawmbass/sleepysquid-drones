@@ -28,8 +28,15 @@ const files = [
   "pages/services/construction-progress.js",
   "pages/services/event-aerials.js",
   "pages/services/mapping-3d.js",
+  "pages/faq.js",
+  "pages/areas/clinton-md.js",
+  "pages/areas/prince-georges-county-md.js",
+  "pages/areas/southern-maryland.js",
   "components/marketing/ServiceArticle.jsx",
   "libs/publicPages.mjs",
+  "libs/serviceCopy.mjs",
+  "libs/faqData.mjs",
+  "public/llms.txt",
 ];
 
 const banned = [
@@ -87,7 +94,9 @@ assert.match(pricing, /per structure/);
 assert.match(pricing, /\/visit/);
 assert.match(pricing, /2 visits\/mo/);
 assert.match(pricing, /4 visits\/mo/);
-assert.match(pricing, /within 25 miles of Burtonsville, MD/);
+assert.match(pricing, /within 25 miles of Clinton, MD/);
+assert.match(pricing, /Usage terms are confirmed in your quote\./);
+assert.doesNotMatch(pricing, /Burtonsville|\$1M|Certificate of Insurance|Commercial use license/);
 assert.match(pricing, /ROOF_DISCLAIMER_LINES/);
 assert.match(pricing, /plan\.disclaimer/);
 assert.match(pricing, /lg:grid-cols-3/);
@@ -102,6 +111,9 @@ assert.match(packages, /construction-monthly-4/);
 assert.match(packages, /Photos only — not a licensed roof inspection, damage diagnosis, claim opinion, thermal scan, or roof measurement report\./);
 assert.match(packages, /Multi-building properties by quote; no towers, power lines, or utility infrastructure; return visits are a separate booking\./);
 assert.match(packages, /Add-ons \(raw files, next-day delivery, short video, extra travel\) on request\./);
+assert.match(packages, /within 25 miles of Clinton, MD/);
+assert.match(packages, /Usage terms are confirmed in your quote\./);
+assert.doesNotMatch(packages, /Burtonsville|\$1M|Certificate of Insurance|Commercial use license/);
 
 const stripePlans = fs.readFileSync(new URL("config.js", root), "utf8");
 assert.match(stripePlans, /price_1UgRxMIWY3TabuKuTm7rRq6Y/);
@@ -118,10 +130,10 @@ assert.doesNotMatch(stripePlans, /buy\.stripe\.com/);
 
 const services = fs.readFileSync(new URL("components/home/ServicesSection.jsx", root), "utf8");
 assert.match(services, /FAA Part 107 Certified &(?:amp;)? Insured/);
-assert.match(services, /\$1M liability coverage/);
+assert.match(services, /insured \(liability\)/);
 
 const claim = /FAA Part 107 Certified &(?:amp;)? Insured/;
-const liability = /\$1M liability coverage/;
+const liability = /insured \(liability\)/;
 for (const file of [
   "components/home/HeroSection.jsx",
   "components/layout/Footer.jsx",

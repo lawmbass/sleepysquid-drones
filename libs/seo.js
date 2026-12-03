@@ -1,4 +1,7 @@
 import config from "@/config";
+import { FAQS } from "@/libs/faqData.mjs";
+import { SITE_ORIGIN } from "@/libs/publicPages.mjs";
+import { PACKAGES, SERVICES, offerNode } from "@/libs/serviceCopy.mjs";
 
 // These are all the SEO tags you can add to your pages.
 // It prefills data with default title/description/OG, etc.. and you can cusotmize it for each page.
@@ -94,111 +97,200 @@ const sanitizeURL = (url) => {
   }
 };
 
-// Structured data for the public homepage. LocalBusiness only.
-// Do not add aggregateRating or a review count. Do not add streetAddress.
-// SEO configuration for SleepySquid Drones
-export const renderSchemaTags = () => {
-  // Sanitize all config values to prevent XSS
-  const safeAppName = sanitizeForJSON(config.appName);
-  const safeAppDescription = sanitizeForJSON(config.appDescription);
-  const safeDomainName = sanitizeForJSON(config.domainName);
-  
-  // Validate and sanitize URLs
-  const safeImageURL = sanitizeURL(`https://${safeDomainName}/icon.png`);
-  const safeAppURL = sanitizeURL(`https://${safeDomainName}/`);
-
-  // Service-area business: do not add streetAddress. No iPostal1 box and no residential address.
-  // Future business line: add telephone only after a public number is confirmed, as a tel:+1XXXXXXXXXX link.
-  // Never publish a personal mobile number.
-  const schemaData = {
-    "@context": "https://schema.org",
-    "@type": "LocalBusiness",
-    "@id": safeAppURL,
-    name: safeAppName,
-    description: safeAppDescription,
-    image: safeImageURL,
-    url: safeAppURL,
-    serviceType: [
-      "Listing Photos",
-      "Listing Photos + Video",
-      "Roof & Property Condition",
-      "Construction Progress",
-      "Event Aerials",
-      "Mapping & 3D",
-    ],
-    areaServed: ["Washington, DC", "Maryland", "Virginia"],
-    founder: {
-      "@type": "Person",
-      name: "Lawrence Bass",
-    },
-    datePublished: "2023-08-01",
-    priceRange: "$199 - $1,200+",
-    offers: [
-            {
-              "@type": "Service",
-              name: "Listing Photos",
-              price: "199.00",
-              priceCurrency: "USD",
-              description: "15-20 edited photos, 48-hour delivery"
-            },
-            {
-              "@type": "Service",
-              name: "Listing Photos + Video",
-              price: "399.00",
-              priceCurrency: "USD",
-              description: "15-20 edited photos and a short edited video up to 2 min, 48-hour delivery"
-            },
-            {
-              "@type": "Service",
-              name: "Event Aerials",
-              price: "500.00",
-              priceCurrency: "USD",
-              description: "From $500. Photo and video coverage, priced by event"
-            },
-            {
-              "@type": "Service",
-              name: "Mapping & 3D",
-              price: "900.00",
-              priceCurrency: "USD",
-              description: "From $900, by quote"
-            },
-            {
-              "@type": "Service",
-              name: "Roof & Property Condition",
-              price: "249.00",
-              priceCurrency: "USD",
-              description: "$249 per structure, flat. 20–30 edited photos of one structure, 48-hour delivery. Photos only — not a licensed roof inspection, damage diagnosis, claim opinion, thermal scan, or roof measurement report."
-            },
-            {
-              "@type": "Service",
-              name: "Construction Progress (single visit)",
-              price: "350.00",
-              priceCurrency: "USD",
-              description: "$350 per visit. 20–30 edited photos from repeatable GPS points, plus 1 overhead overview, in a dated folder within 48 hours."
-            },
-            {
-              "@type": "Service",
-              name: "Construction Progress (2 visits/mo)",
-              price: "650.00",
-              priceCurrency: "USD",
-              description: "$650 per month for 2 visits. 20–30 edited photos per visit from repeatable GPS points, plus 1 overhead overview."
-            },
-            {
-              "@type": "Service",
-              name: "Construction Progress (4 visits/mo)",
-              price: "1200.00",
-              priceCurrency: "USD",
-              description: "$1,200 per month for 4 visits. 20–30 edited photos per visit from repeatable GPS points, plus 1 overhead overview."
-            }
-          ],
-  };
-
+function schemaScript(data) {
   return (
     <script
       type="application/ld+json"
       dangerouslySetInnerHTML={{
-        __html: JSON.stringify(schemaData),
+        __html: JSON.stringify(data),
       }}
-    ></script>
+    />
   );
+}
+
+function offersForPath(path) {
+  return PACKAGES.filter((pkg) => pkg.path === path).map(offerNode);
+}
+
+const BUSINESS_ID = `${SITE_ORIGIN}/#business`;
+
+// Service-area business: do not add streetAddress. No iPostal box and no residential address.
+// Do not add aggregateRating or a review count.
+// Future business line: add telephone only after a public number is confirmed, as a tel:+1XXXXXXXXXX link.
+// Never publish a personal mobile number. The only published number is the Google Voice business line.
+// Sunday is closed, so it is not listed as an open day.
+export const renderSchemaTags = () => {
+  const safeAppName = sanitizeForJSON(config.appName);
+  const safeDomainName = sanitizeForJSON(config.domainName);
+  const origin = sanitizeURL(`https://${safeDomainName}/`);
+  const image = sanitizeURL(`${origin}og-image.png`);
+  const logo = sanitizeURL(`${origin}icon-512.png`);
+  const businessId = sanitizeURL(`${origin}#business`);
+  const personId = sanitizeURL(`${origin}#lawrence`);
+  const websiteId = sanitizeURL(`${origin}#website`);
+
+  const schemaData = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "ProfessionalService",
+        "@id": businessId,
+        name: safeAppName,
+        url: origin,
+        description: "Drone photography and aerial video in Maryland, Virginia, and Washington, DC, based in Clinton, MD. FAA Part 107 Certified and insured (liability). Washington, DC flights by authorization only.",
+        image,
+        logo: {
+          "@type": "ImageObject",
+          url: logo,
+        },
+        priceRange: "$199 - $1,200+",
+        serviceType: [
+          "Listing Photos",
+          "Listing Photos + Video",
+          "Roof & Property Condition",
+          "Construction Progress",
+          "Event Aerials",
+          "Mapping & 3D",
+        ],
+        areaServed: [
+          {
+            "@type": "City",
+            name: "Clinton",
+            containedInPlace: { "@type": "State", name: "Maryland" },
+          },
+          { "@type": "AdministrativeArea", name: "Prince George's County, Maryland" },
+          { "@type": "State", name: "Maryland" },
+          { "@type": "State", name: "Virginia" },
+          { "@type": "City", name: "Washington, DC" },
+        ],
+        address: {
+          "@type": "PostalAddress",
+          addressLocality: "Clinton",
+          addressRegion: "MD",
+          addressCountry: "US",
+        },
+        telephone: "+12407762568",
+        openingHoursSpecification: [
+          {
+            "@type": "OpeningHoursSpecification",
+            dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+            opens: "09:00",
+            closes: "18:00",
+          },
+          {
+            "@type": "OpeningHoursSpecification",
+            dayOfWeek: "Saturday",
+            opens: "10:00",
+            closes: "16:00",
+          },
+        ],
+        founder: { "@id": personId },
+        hasOfferCatalog: {
+          "@type": "OfferCatalog",
+          name: "SleepySquid Drones packages",
+          itemListElement: PACKAGES.map(offerNode),
+        },
+        sameAs: [sanitizeURL("https://www.yelp.com/biz/sleepy-squid-drones-clinton")],
+      },
+      {
+        "@type": "Person",
+        "@id": personId,
+        name: "Lawrence Bass",
+        jobTitle: "Owner and FAA Part 107 Certified remote pilot",
+        worksFor: { "@id": businessId },
+        hasCredential: {
+          "@type": "EducationalOccupationalCredential",
+          name: "FAA Part 107 Remote Pilot Certificate",
+          credentialCategory: "certificate",
+          recognizedBy: {
+            "@type": "GovernmentOrganization",
+            name: "Federal Aviation Administration",
+          },
+        },
+      },
+      {
+        "@type": "WebSite",
+        "@id": websiteId,
+        url: origin,
+        name: safeAppName,
+        publisher: { "@id": businessId },
+      },
+    ],
+  };
+
+  return schemaScript(schemaData);
 };
+
+export function renderServiceSchema(slug) {
+  const page = SERVICES[slug];
+  const path = `/services/${slug}`;
+  const url = sanitizeURL(`${SITE_ORIGIN}${path}`);
+  const schemaData = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Service",
+        "@id": `${url}#service`,
+        name: page.name,
+        serviceType: page.serviceType,
+        description: page.lead,
+        url,
+        provider: { "@id": BUSINESS_ID },
+        areaServed: [
+          { "@type": "State", name: "Maryland" },
+          { "@type": "State", name: "Virginia" },
+          { "@type": "City", name: "Washington, DC" },
+        ],
+        offers: offersForPath(path),
+      },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Home", item: `${SITE_ORIGIN}/` },
+          { "@type": "ListItem", position: 2, name: page.name, item: url },
+        ],
+      },
+    ],
+  };
+  return schemaScript(schemaData);
+}
+
+export function renderFaqSchema() {
+  return schemaScript({
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "@id": `${SITE_ORIGIN}/faq#faq`,
+    mainEntity: FAQS.map((item) => ({
+      "@type": "Question",
+      name: item.q,
+      acceptedAnswer: { "@type": "Answer", text: item.a },
+    })),
+  });
+}
+
+export function renderAreaSchema({ path, name, description, areaServed }) {
+  const url = sanitizeURL(`${SITE_ORIGIN}${path}`);
+  return schemaScript({
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Service",
+        "@id": `${url}#service`,
+        name,
+        serviceType: "Drone photography",
+        description,
+        url,
+        provider: { "@id": BUSINESS_ID },
+        areaServed,
+        offers: PACKAGES.map(offerNode),
+      },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Home", item: `${SITE_ORIGIN}/` },
+          { "@type": "ListItem", position: 2, name, item: url },
+        ],
+      },
+    ],
+  });
+}

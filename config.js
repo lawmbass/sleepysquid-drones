@@ -3,7 +3,7 @@ const config = {
   appName: "SleepySquid Drones",
   // REQUIRED: a short description of your app for SEO tags (can be overwritten)
   appDescription:
-    "Drone photography and aerial video across Washington, DC, Maryland, and Virginia. FAA Part 107 Certified & Insured, with $1M liability coverage.",
+    "Drone photography and aerial video across Washington, DC, Maryland, and Virginia. FAA Part 107 Certified & Insured. The business is insured (liability).",
   // REQUIRED (no https://, not trialing slash at the end, just the naked domain)
   domainName: "drones.sleepysquid.com",
   crisp: {
@@ -87,9 +87,8 @@ const config = {
           { name: "20–30 edited high-resolution photos of one structure" },
           { name: "Labeled N/S/E/W in a download folder" },
           { name: "48-hour delivery" },
-          { name: "Travel within 25 miles of Burtonsville, MD" },
-          { name: "Commercial use license" },
-          { name: "Certificate of Insurance ($1M liability) on request" },
+          { name: "Travel within 25 miles of Clinton, MD" },
+          { name: "Usage terms are confirmed in your quote." },
         ],
       },
       {
@@ -105,8 +104,7 @@ const config = {
           { name: "20–30 edited photos per visit" },
           { name: "1 overhead overview" },
           { name: "Dated folder within 48 hours" },
-          { name: "Commercial use license" },
-          { name: "Certificate of Insurance ($1M liability) on request" },
+          { name: "Usage terms are confirmed in your quote." },
         ],
       },
       {
@@ -124,8 +122,7 @@ const config = {
           { name: "20–30 edited photos per visit" },
           { name: "1 overhead overview" },
           { name: "Dated folder within 48 hours" },
-          { name: "Commercial use license" },
-          { name: "Certificate of Insurance ($1M liability) on request" },
+          { name: "Usage terms are confirmed in your quote." },
         ],
       },
       {
@@ -143,8 +140,7 @@ const config = {
           { name: "20–30 edited photos per visit" },
           { name: "1 overhead overview" },
           { name: "Dated folder within 48 hours" },
-          { name: "Commercial use license" },
-          { name: "Certificate of Insurance ($1M liability) on request" },
+          { name: "Usage terms are confirmed in your quote." },
         ],
       },
     ],

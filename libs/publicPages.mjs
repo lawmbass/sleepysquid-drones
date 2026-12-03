@@ -8,6 +8,10 @@ export const INDEXABLE_PATHS = [
   "/services/event-aerials",
   "/services/mapping-3d",
   "/dc-frz-airspace",
+  "/faq",
+  "/areas/clinton-md",
+  "/areas/prince-georges-county-md",
+  "/areas/southern-maryland",
 ];
 
 export const SERVICE_NAV = [
@@ -17,4 +21,5 @@ export const SERVICE_NAV = [
   { href: "/services/event-aerials", label: "Event Aerials" },
   { href: "/services/mapping-3d", label: "Mapping & 3D" },
   { href: "/dc-frz-airspace", label: "DC FRZ & SFRA" },
+  { href: "/faq", label: "FAQ" },
 ];

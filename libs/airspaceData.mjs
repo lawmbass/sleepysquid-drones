@@ -199,7 +199,7 @@ export function alwaysOnChecklist() {
     ),
     item(
       "insurance",
-      "$1M liability coverage",
+      "insured (liability)",
       "Confirm this job is within the liability policy. The Part 107 certificate does not replace that check."
     ),
     item(

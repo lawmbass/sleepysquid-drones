@@ -13,8 +13,13 @@ const Footer = () => {
             <p className="text-gray-400 mb-2">
               Drone photography and aerial video in Washington, DC, Maryland, and Virginia.
             </p>
+            <p className="text-gray-400 mb-2">Based in Clinton, MD</p>
+            <p className="text-gray-400 mb-2">
+              <a href="tel:+12407762568" className="hover:text-white transition-colors">(240) 776-2568</a>
+            </p>
+            <p className="text-gray-400 mb-2">Monday to Friday 9am-6pm, Saturday 10am-4pm, Sunday closed.</p>
             <p className="text-gray-400 mb-4">
-              FAA Part 107 Certified &amp; Insured. $1M liability coverage.
+              FAA Part 107 Certified &amp; Insured. The business is insured (liability).
             </p>
           </div>
 
@@ -36,6 +41,15 @@ const Footer = () => {
               </li>
               <li>
                 <Link href="/#contact" className="text-gray-400 hover:text-white transition-colors">Contact</Link>
+              </li>
+              <li>
+                <Link href="/areas/clinton-md" className="text-gray-400 hover:text-white transition-colors">Clinton, MD</Link>
+              </li>
+              <li>
+                <Link href="/areas/prince-georges-county-md" className="text-gray-400 hover:text-white transition-colors">Prince George&apos;s County</Link>
+              </li>
+              <li>
+                <Link href="/areas/southern-maryland" className="text-gray-400 hover:text-white transition-colors">Southern Maryland</Link>
               </li>
               <li>
                 <a href="https://sleepysquid.com" className="text-gray-400 hover:text-white transition-colors">SleepySquid</a>

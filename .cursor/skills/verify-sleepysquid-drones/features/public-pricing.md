@@ -9,7 +9,7 @@ Visitor-facing packages and the booking form on `/`.
 - `Book This Package` scrolls to `#booking` and sets `#service` and `#package`.
 - Booking steps: service and package, then `#date`, `#location` (US address autocomplete, which sets `placeId`), `#details`; step 2 is `#name`, `#email`, `#phone`; step 3 would show `Booking Submitted!` and a booking id.
 - Contact form in `#contact` (`Send Message`) emails the team. It stores nothing in the database.
-- Hero copy includes `FAA Part 107 Certified & Insured` and `$1M liability coverage`, and the h1 is `Drone Photography & Aerial Video Across Washington, DC, Maryland & Virginia`.
+- Hero copy includes `FAA Part 107 Certified & Insured` and `insured (liability)`, and the h1 is `Drone Photography & Aerial Video Across Washington, DC, Maryland & Virginia`.
 - Dedicated pages linked from the services section, the footer, and each pricing card: `/services/real-estate-drone-photography`, `/services/roof-property-condition`, `/services/construction-progress`, `/services/event-aerials`, `/services/mapping-3d`, and `/dc-frz-airspace`. A book link opens `/?service=<id>&package=<id>#booking`.
 
 ## How to get to it (user POV)

@@ -309,7 +309,7 @@ export const sendWelcomeEmail = async (email, name = '') => {
         <p style="color: #4b5563; margin-top: 20px;">If you have any questions or need assistance getting started, don't hesitate to reach out to our support team at <a href="mailto:${config.mailgun.supportEmail}" style="color: #3b82f6;">${config.mailgun.supportEmail}</a>.</p>
         
         <p style="color: #4b5563;">Thank you for choosing SleepySquid Drones for your aerial service needs!</p>
-        <p style="color: #4b5563;">FAA Part 107 Certified &amp; Insured. $1M liability coverage.</p>
+        <p style="color: #4b5563;">FAA Part 107 Certified &amp; Insured. The business is insured (liability).</p>
         <p style="color: #4b5563;">Best regards,<br>The SleepySquid Drones Team</p>
       </div>
 
@@ -338,7 +338,7 @@ What you can do now:
 If you have any questions or need assistance getting started, contact us at ${config.mailgun.supportEmail}.
 
 Thank you for choosing SleepySquid Drones!
-FAA Part 107 Certified & Insured. $1M liability coverage.
+FAA Part 107 Certified & Insured. The business is insured (liability).
 
 Best regards,
 The SleepySquid Drones Team

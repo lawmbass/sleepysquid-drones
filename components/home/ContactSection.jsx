@@ -2,7 +2,7 @@ import React, { useState, useRef } from 'react';
 import { useForm } from 'react-hook-form';
 import { motion } from 'framer-motion';
 import { useInView } from 'react-intersection-observer';
-import { FiClock, FiShield } from 'react-icons/fi';
+import { FiClock, FiPhone, FiShield } from 'react-icons/fi';
 import ReCAPTCHA from 'react-google-recaptcha';
 
 const ContactSection = () => {
@@ -286,6 +286,19 @@ const ContactSection = () => {
                 
                 <div className="flex items-start">
                   <div className="bg-blue-100 dark:bg-blue-900 p-3 rounded-full mr-4">
+                    <FiPhone className="text-blue-500 dark:text-blue-400 text-xl" aria-hidden="true" />
+                  </div>
+                  <div>
+                    <h4 className="font-medium text-gray-900 dark:text-white mb-1">Phone</h4>
+                    <p className="text-gray-600 dark:text-gray-300">
+                      <a href="tel:+12407762568" className="hover:text-blue-600 dark:hover:text-blue-400">(240) 776-2568</a>
+                    </p>
+                    <p className="text-gray-600 dark:text-gray-300">Based in Clinton, MD</p>
+                  </div>
+                </div>
+
+                <div className="flex items-start">
+                  <div className="bg-blue-100 dark:bg-blue-900 p-3 rounded-full mr-4">
                     <FiClock className="text-blue-500 dark:text-blue-400 text-xl" />
                   </div>
                   <div>
@@ -302,7 +315,7 @@ const ContactSection = () => {
                   </div>
                   <div>
                     <h4 className="font-medium text-gray-900 dark:text-white mb-1">FAA Part 107 Certified &amp; Insured</h4>
-                    <p className="text-gray-600 dark:text-gray-300">$1M liability coverage</p>
+                    <p className="text-gray-600 dark:text-gray-300">The business is insured (liability).</p>
                   </div>
                 </div>
 
