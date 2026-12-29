@@ -63,12 +63,14 @@ try {
     }
     // next-auth's client logger. It does not send mail or touch Supabase.
     const authLog = local && request.method() === "POST" && pathname === "/api/auth/_log";
+    // Vercel Web Analytics loads its debug script from this host in development.
+    const analyticsScript = host === "va.vercel-scripts.com" && ["GET", "HEAD"].includes(request.method());
     const record = {
       method: request.method(),
       url: inline ? raw.slice(0, 32) : raw,
       local,
     };
-    if (authLog) {
+    if (authLog || analyticsScript) {
       requests.push(record);
       request.continue().catch(() => {});
       return;
