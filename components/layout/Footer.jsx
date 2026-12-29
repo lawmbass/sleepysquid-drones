@@ -43,6 +43,9 @@ const Footer = () => {
                 <Link href="/#contact" className="text-gray-400 hover:text-white transition-colors">Contact</Link>
               </li>
               <li>
+                <Link href="/privacy" className="text-gray-400 hover:text-white transition-colors">Privacy Policy</Link>
+              </li>
+              <li>
                 <Link href="/areas/clinton-md" className="text-gray-400 hover:text-white transition-colors">Clinton, MD</Link>
               </li>
               <li>

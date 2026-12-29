@@ -77,6 +77,38 @@ export function sanitizeAnalyticsPath(pathname) {
     .join("/");
 }
 
+const DROPPED_PATHS = [
+  "/dashboard",
+  "/admin",
+  "/login",
+  "/signup",
+  "/invite",
+  "/reset-password",
+  "/forgot-password",
+  "/verify-email",
+  "/verify-email-change",
+  "/access-denied",
+  "/preview",
+];
+
+export function shouldDropAnalyticsPath(pathname) {
+  const path = String(pathname || "/").replace(/\/+$/, "") || "/";
+  return DROPPED_PATHS.some((route) => path === route || path.startsWith(`${route}/`));
+}
+
+function pathnameFromUrl(rawUrl) {
+  const input = String(rawUrl || "");
+  const absolute = /^[a-zA-Z][a-zA-Z\d+\-.]*:/.test(input);
+  try {
+    const url = absolute
+      ? new URL(input)
+      : new URL(input, "https://drones.sleepysquid.com");
+    return url.pathname;
+  } catch {
+    return input.split("#")[0].split("?")[0] || "/";
+  }
+}
+
 export function sanitizeAnalyticsUrl(rawUrl) {
   const input = String(rawUrl || "");
   const absolute = /^[a-zA-Z][a-zA-Z\d+\-.]*:/.test(input);
@@ -96,6 +128,7 @@ export function sanitizeAnalyticsUrl(rawUrl) {
 
 export function beforeSendAnalytics(event) {
   if (!event || typeof event.url !== "string") return event;
+  if (shouldDropAnalyticsPath(pathnameFromUrl(event.url))) return null;
   return {
     ...event,
     url: sanitizeAnalyticsUrl(event.url),

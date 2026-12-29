@@ -8,19 +8,17 @@ import {
 test("strips query strings and hashes from tracked URLs", () => {
   assert.equal(
     sanitizeAnalyticsUrl(
-      "https://drones.sleepysquid.com/invite?token=abc123secret#section",
+      "https://drones.sleepysquid.com/?service=inspection&package=roof-property-condition#booking",
     ),
-    "https://drones.sleepysquid.com/invite",
+    "https://drones.sleepysquid.com/",
   );
   assert.equal(
-    sanitizeAnalyticsUrl(
-      "https://drones.sleepysquid.com/login?link=login-token&callbackUrl=https%3A%2F%2Fdrones.sleepysquid.com%2Fdashboard",
-    ),
-    "https://drones.sleepysquid.com/login",
+    sanitizeAnalyticsUrl("/faq?ref=mike4821#top"),
+    "/faq",
   );
   assert.equal(
-    sanitizeAnalyticsUrl("/reset-password?token=deadbeef#form"),
-    "/reset-password",
+    sanitizeAnalyticsUrl("/privacy?utm_source=newsletter#choices"),
+    "/privacy",
   );
 });
 
@@ -72,19 +70,63 @@ test("replaces identifying path segments with a placeholder", () => {
   );
   assert.equal(
     sanitizeAnalyticsUrl(
-      "/invite/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "/clients/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
     ),
-    "/invite/[redacted]",
+    "/clients/[redacted]",
   );
 });
 
 test("beforeSend returns the event with a sanitized URL", () => {
   const event = {
     type: "pageview",
-    url: "https://drones.sleepysquid.com/dashboard?section=bookings&invite=secret-token#top",
+    url: "https://drones.sleepysquid.com/privacy?utm_source=footer#choices",
   };
   assert.deepEqual(beforeSendAnalytics(event), {
     type: "pageview",
-    url: "https://drones.sleepysquid.com/dashboard",
+    url: "https://drones.sleepysquid.com/privacy",
   });
+});
+
+test("beforeSend drops sign-in, account, admin, and preview pages", () => {
+  const dropped = [
+    "/dashboard",
+    "/dashboard?section=bookings",
+    "/admin",
+    "/admin/bot-rules",
+    "/login",
+    "/login?link=secret-token",
+    "/signup",
+    "/invite",
+    "/invite?token=abc123secret",
+    "/reset-password?token=deadbeef",
+    "/forgot-password",
+    "/verify-email?token=abc",
+    "/verify-email-change?token=abc",
+    "/access-denied?reason=inactive",
+    "/preview",
+    "/preview/bot-rules",
+    "/preview/connected-sources?state=green",
+    "https://drones.sleepysquid.com/dashboard/settings#top",
+  ];
+  for (const url of dropped) {
+    assert.equal(beforeSendAnalytics({ type: "pageview", url }), null, url);
+  }
+
+  assert.equal(
+    beforeSendAnalytics({
+      type: "pageview",
+      url: "https://drones.sleepysquid.com/verify-email-change",
+    }),
+    null,
+  );
+  assert.deepEqual(
+    beforeSendAnalytics({
+      type: "pageview",
+      url: "https://drones.sleepysquid.com/faq",
+    }),
+    {
+      type: "pageview",
+      url: "https://drones.sleepysquid.com/faq",
+    },
+  );
 });
