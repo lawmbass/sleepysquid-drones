@@ -76,7 +76,7 @@ Resulting state, still on step 1 of `#booking`:
 - the `Next Step` button is disabled, because step 1 also requires `#date`, `#location`, and a `placeId` from the address autocomplete, and `GOOGLE_MAPS_API_KEY` is unset so no place can be chosen
 - the page does not show `Booking Submitted!`
 
-Every request must be `GET` or `HEAD` to `127.0.0.1` or `localhost`, or an inline `data:` / `blob:` image (Next image blur placeholders and the date-field icon). The one allowed POST is next-auth's client logger, `POST /api/auth/_log` on that same host. It does not send mail or query Supabase. Any other POST, or any call to Supabase, Resend, Stripe, Google, or `drones.sleepysquid.com`, fails the run. `GET /api/promo/active` is expected and fails closed. Do not click `Next Step`, `Submit Booking`, or `Send Message`.
+Every request must be `GET` or `HEAD` to `127.0.0.1` or `localhost`, or an inline `data:` / `blob:` image (Next image blur placeholders and the date-field icon). The one allowed POST is next-auth's client logger, `POST /api/auth/_log` on that same host. `GET` or `HEAD` to `va.vercel-scripts.com` is allowed for the Vercel Web Analytics debug script that `@vercel/analytics` loads in development. It does not send mail or query Supabase. Any other POST, or any call to Supabase, Resend, Stripe, Google, or `drones.sleepysquid.com`, fails the run. `GET /api/promo/active` is expected and fails closed. Do not click `Next Step`, `Submit Booking`, or `Send Message`.
 
 The same browser session then opens `/login`, waits until `#email` and `#password` exist, and checks both are empty and that a `Sign In` button is present. It does not type and does not submit. That is how you see the form the loading shell hides from curl.
 
